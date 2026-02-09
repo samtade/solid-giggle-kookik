@@ -2,6 +2,18 @@
 	import Header from '$lib/components/Header.svelte';
 	import BottomNav from '$lib/components/BottomNav.svelte';
 	import { branches } from '$lib/stores/data';
+
+	let selectedRegion = $state('all');
+
+	const regions = $derived(() => {
+		const uniqueRegions = [...new Set($branches.map(b => b.region))].filter(Boolean);
+		return ['all', ...uniqueRegions];
+	});
+
+	const filteredBranches = $derived(() => {
+		if (selectedRegion === 'all') return $branches;
+		return $branches.filter(b => b.region === selectedRegion);
+	});
 </script>
 
 <svelte:head>
@@ -9,7 +21,7 @@
 </svelte:head>
 
 <div class="page">
-	<Header showProfile={true} />
+	<Header />
 
 	<div class="content">
 		<div class="hero-banner">
@@ -20,10 +32,22 @@
 			</div>
 		</div>
 
+		<div class="region-filter">
+			{#each regions() as region}
+				<button
+					class="region-chip"
+					class:active={selectedRegion === region}
+					onclick={() => selectedRegion = region}
+				>
+					{region === 'all' ? 'ทั้งหมด' : region}
+				</button>
+			{/each}
+		</div>
+
 		<div class="section">
-			<h2 class="section-title">เลือกสาขา ({branches.length})</h2>
+			<h2 class="section-title">เลือกสาขา ({filteredBranches().length})</h2>
 			<div class="branch-list">
-				{#each branches as branch}
+				{#each filteredBranches() as branch}
 					<a href="/branches/{branch.id}" class="branch-card">
 						<img src={branch.image} alt={branch.name} class="branch-card-img">
 						<div class="branch-card-info">

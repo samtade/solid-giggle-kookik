@@ -141,16 +141,16 @@ button {
 .hero-banner {
     position: relative;
     height: 180px;
-    background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+    background-image: url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&h=400&fit=crop');
+    background-size: cover;
+    background-position: center;
     border-radius: 16px;
     overflow: hidden;
     margin-bottom: 20px;
 }
 
 .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+    display: none;
 }
 
 .hero-text {
@@ -159,6 +159,7 @@ button {
     left: 20px;
     right: 20px;
     color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
 
 .hero-text h1 {
@@ -169,7 +170,36 @@ button {
 
 .hero-text p {
     font-size: 14px;
-    opacity: 0.9;
+    opacity: 0.95;
+}
+
+/* Region Filter */
+.region-filter {
+    display: flex;
+    gap: 8px;
+    padding: 0 0 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.region-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.region-chip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    transition: all 0.2s;
+}
+
+.region-chip.active {
+    background: var(--primary);
+    color: var(--white);
 }
 
 /* Section */
@@ -1158,4 +1188,37 @@ button {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
     }
+}
+
+/* Loading Screen */
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--white);
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-screen p {
+    font-size: 14px;
+    color: var(--gray-500);
 }

@@ -8,13 +8,21 @@
 	let selectedCategory = $state('all');
 	let filteredPackages = $derived(getPackagesByBranch(branchId, selectedCategory));
 
-	const categories = [
-		{ id: 'all', name: 'ทั้งหมด' },
-		{ id: 'checkup', name: 'ตรวจสุขภาพ' },
-		{ id: 'vaccine', name: 'วัคซีน' },
-		{ id: 'dental', name: 'ทันตกรรม' },
-		{ id: 'beauty', name: 'ความงาม' }
-	];
+	// Get unique categories from this branch's packages
+	const categories = $derived(() => {
+		if (!branch) return [{ id: 'all', name: 'ทั้งหมด' }];
+		const uniqueCategories = [...new Set(branch.packages.map(p => p.category))];
+		const categoryMap: Record<string, string> = {
+			checkup: 'ตรวจสุขภาพ',
+			vaccine: 'วัคซีน',
+			dental: 'ทันตกรรม',
+			beauty: 'ความงาม'
+		};
+		return [
+			{ id: 'all', name: 'ทั้งหมด' },
+			...uniqueCategories.map(cat => ({ id: cat, name: categoryMap[cat] || cat }))
+		];
+	});
 </script>
 
 <svelte:head>
@@ -52,7 +60,7 @@
 			</div>
 
 			<div class="package-categories">
-				{#each categories as cat}
+				{#each categories() as cat}
 					<button
 						class="pkg-cat-chip"
 						class:active={selectedCategory === cat.id}
